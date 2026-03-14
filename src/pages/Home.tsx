@@ -26,7 +26,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 overflow-x-hidden">
       <section className="relative bg-gradient-to-br from-green-600 to-green-800 text-white pt-32 pb-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center">
@@ -47,7 +47,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 px-4">
+      <section className="py-20 px-4 mt-12">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
             Our Services
@@ -56,7 +56,7 @@ export default function Home() {
             {services.map((service, index) => (
               <div
                 key={index}
-                className="bg-white rounded-lg p-8 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2 duration-300"
+                className="bg-white rounded-lg p-8 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2 duration-300 flex flex-col h-full"
               >
                 <div className="flex justify-center mb-4">
                   {service.icon}
@@ -64,7 +64,7 @@ export default function Home() {
                 <h3 className="text-xl font-bold text-gray-800 mb-3 text-center">
                   {service.title}
                 </h3>
-                <p className="text-gray-600 text-center leading-relaxed">
+                <p className="text-gray-600 text-center leading-relaxed flex-grow line-clamp-4">
                   {service.description}
                 </p>
               </div>
@@ -81,40 +81,46 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="group overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300">
               <div className="relative h-72 overflow-hidden">
-                <img
-                  src="/images/WhatsApp_Image_2026-03-13_at_08.44.34.jpeg"
-                  alt="Polyhouse Installation"
+                <video
+                  src="/images/WhatsApp Video 2026-03-13 at 08.45.28.mp4"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  autoPlay
+                  muted
+                  loop
                 />
-              </div>
-              <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full">
-                <p className="text-white font-semibold">Modern Polyhouse Setup</p>
+                <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full h-24 flex items-end">
+                  <p className="text-white font-semibold">Modern Polyhouse Setup</p>
+                </div>
               </div>
             </div>
 
             <div className="group overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300">
               <div className="relative h-72 overflow-hidden">
-                <img
-                  src="/images/WhatsApp_Image_2026-03-13_at_08.44.34_(1).jpeg"
-                  alt="Greenhouse Structure"
+                <video
+                  src="/images/WhatsApp Video 2026-03-13 at 08.45.41.mp4"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  autoPlay
+                  muted
+                  loop
                 />
-              </div>
-              <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full">
-                <p className="text-white font-semibold">Advanced Greenhouse</p>
+                <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full h-24 flex items-end">
+                  <p className="text-white font-semibold">Advanced Greenhouse</p>
+                </div>
               </div>
             </div>
 
             <div className="group overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300">
               <div className="relative h-72 overflow-hidden">
-                <img
-                  src="/images/WhatsApp_Image_2026-03-13_at_08.44.34_(2).jpeg"
-                  alt="Net House Installation"
+                <video
+                  src="/images/WhatsApp Video 2026-03-13 at 09.07.42.mp4"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  autoPlay
+                  muted
+                  loop
                 />
-              </div>
-              <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full">
-                <p className="text-white font-semibold">Net House Protection</p>
+                <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full h-24 flex items-end">
+                  <p className="text-white font-semibold">Net House Protection</p>
+                </div>
               </div>
             </div>
 
@@ -125,9 +131,9 @@ export default function Home() {
                   alt="Irrigation System"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-              </div>
-              <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full">
-                <p className="text-white font-semibold">Drip Irrigation</p>
+                <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full h-24 flex items-end">
+                  <p className="text-white font-semibold">Drip Irrigation</p>
+                </div>
               </div>
             </div>
 
@@ -138,9 +144,22 @@ export default function Home() {
                   alt="Micro Drip System"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
+                <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full h-24 flex items-end">
+                  <p className="text-white font-semibold">Micro Drip Setup</p>
+                </div>
               </div>
-              <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full">
-                <p className="text-white font-semibold">Micro Drip Setup</p>
+            </div>
+
+            <div className="group overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300">
+              <div className="relative h-72 overflow-hidden">
+                <img
+                  src="/images/WhatsApp Image 2026-03-13 at 09.07.42.jpeg"
+                  alt="Additional Installation"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="bg-gradient-to-t from-gray-900 to-transparent p-6 absolute bottom-0 w-full h-24 flex items-end">
+                  <p className="text-white font-semibold">Installation Detail</p>
+                </div>
               </div>
             </div>
           </div>
@@ -155,11 +174,18 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-gray-800 mb-4">
             Certified Quality Infrastructure
           </h2>
-          <p className="text-lg text-gray-700 leading-relaxed">
+          <p className="text-lg text-gray-700 leading-relaxed mb-6">
             We hold quality certification for farming infrastructure including greenhouse,
             polyhouse, and net house systems. Our installations meet the highest standards
             of durability and performance, ensuring your investment delivers long-term results.
           </p>
+          <a
+            href="/images/final- kisan hitech (QMS).pdf"
+            download
+            className="inline-block bg-green-600 text-white px-8 py-3 rounded-lg font-semibold text-lg hover:bg-green-700 transition-all transform hover:scale-105 shadow-lg"
+          >
+            Download Certification PDF
+          </a>
         </div>
       </section>
 

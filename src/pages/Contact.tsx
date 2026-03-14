@@ -13,21 +13,21 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
     try {
-      const apiUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-contact-message`;
+      const formElement = e.currentTarget;
+      const form = new FormData(formElement);
 
-      const response = await fetch(apiUrl, {
+      const response = await fetch('https://formspree.io/f/xlgplpgn', {
         method: 'POST',
+        body: form,
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-        },
-        body: JSON.stringify(formData),
+          'Accept': 'application/json',
+        }
       });
 
       if (!response.ok) {
@@ -36,6 +36,7 @@ export default function Contact() {
 
       setSubmitted(true);
       setFormData({ name: '', email: '', phone: '', message: '' });
+      formElement.reset();
       setTimeout(() => {
         setSubmitted(false);
       }, 5000);
@@ -221,7 +222,7 @@ export default function Contact() {
               <h3 className="text-xl font-bold mb-4">Location Map</h3>
               <div className="bg-white rounded-lg overflow-hidden h-64 flex items-center justify-center">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.0365628282357!2d75.73267037549827!3d26.91225217244667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1sXGJC%2B4M2%2C%20Jaipur%2C%20Rajasthan%20303706!2s26.9122522%2C75.7326704!5e0!3m2!1sen!2sin!4v1710334800000"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d203.41569046962252!2d75.52148883799919!3d26.980229809288414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c4519d0432e59%3A0xc2231499d8547178!2sGanesha%20Khad%20Beej%20Bandar!5e1!3m2!1sen!2sin!4v1773460379451!5m2!1sen!2sin"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
